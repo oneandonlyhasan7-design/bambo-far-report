@@ -1,0 +1,32 @@
+[package]
+name = "bambo-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Command-line interface (`bambo`) for running, diagnosing, benchmarking, and managing Bambo.Far"
+
+[[bin]]
+name = "bambo"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+bambo-config = { workspace = true }
+bambo-core = { workspace = true }
+bambo-java = { workspace = true }
+bambo-metrics = { workspace = true }
+bambo-plugin-api = { workspace = true }
+bambo-scheduler = { workspace = true }
+bambo-storage = { workspace = true }
+bambo-world = { workspace = true }
+clap = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }
+toml = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+uuid = { workspace = true }

@@ -1,0 +1,15 @@
+[package]
+name = "bambo-config"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Typed TOML configuration, validation, and environment overrides for Bambo.Far"
+
+[lints]
+workspace = true
+
+[dependencies]
+bambo-core = { workspace = true }
+serde = { workspace = true }
+toml = { workspace = true }

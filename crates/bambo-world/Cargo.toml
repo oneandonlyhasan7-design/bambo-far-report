@@ -1,0 +1,17 @@
+[package]
+name = "bambo-world"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Edition-independent, region-parallel world engine with palette-compressed chunks and deterministic cross-region commands"
+
+[lints]
+workspace = true
+
+[dependencies]
+bambo-core = { workspace = true }
+bambo-metrics = { workspace = true }
+bambo-scheduler = { workspace = true }
+serde = { workspace = true }
+uuid = { workspace = true }

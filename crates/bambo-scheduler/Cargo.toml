@@ -1,0 +1,16 @@
+[package]
+name = "bambo-scheduler"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Parallel work-stealing and mutex-queue region scheduler for Bambo.Far"
+
+[lints]
+workspace = true
+
+[dependencies]
+bambo-core = { workspace = true }
+bambo-metrics = { workspace = true }
+crossbeam-deque = { workspace = true }
+serde = { workspace = true }

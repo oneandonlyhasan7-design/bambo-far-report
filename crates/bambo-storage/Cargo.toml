@@ -1,0 +1,21 @@
+[package]
+name = "bambo-storage"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Crash-safe atomic BFRG region storage, CRC32 integrity checks, bounded background writer, and verified backup/restore"
+
+[lints]
+workspace = true
+
+[dependencies]
+bambo-core = { workspace = true }
+bambo-metrics = { workspace = true }
+bambo-world = { workspace = true }
+crc32fast = { workspace = true }
+crossbeam-channel = { workspace = true }
+flate2 = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+uuid = { workspace = true }

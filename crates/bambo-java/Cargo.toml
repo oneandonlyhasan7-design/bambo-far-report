@@ -1,0 +1,24 @@
+[package]
+name = "bambo-java"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Async Tokio Minecraft Java Edition server adapter decoupled from the parallel core world engine"
+
+[lints]
+workspace = true
+
+[dependencies]
+bambo-config = { workspace = true }
+bambo-core = { workspace = true }
+bambo-metrics = { workspace = true }
+bambo-protocol = { workspace = true }
+bambo-world = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+uuid = { workspace = true }
+
+[dev-dependencies]
+bambo-scheduler = { workspace = true }

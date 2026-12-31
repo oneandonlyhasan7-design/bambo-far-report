@@ -1,0 +1,59 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/bambo-core",
+    "crates/bambo-config",
+    "crates/bambo-metrics",
+    "crates/bambo-scheduler",
+    "crates/bambo-world",
+    "crates/bambo-storage",
+    "crates/bambo-protocol",
+    "crates/bambo-java",
+    "crates/bambo-plugin-api",
+    "crates/bambo-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+rust-version = "1.90"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+all = "warn"
+
+[workspace.dependencies]
+bambo-core = { path = "crates/bambo-core" }
+bambo-config = { path = "crates/bambo-config" }
+bambo-metrics = { path = "crates/bambo-metrics" }
+bambo-scheduler = { path = "crates/bambo-scheduler" }
+bambo-world = { path = "crates/bambo-world" }
+bambo-storage = { path = "crates/bambo-storage" }
+bambo-protocol = { path = "crates/bambo-protocol" }
+bambo-java = { path = "crates/bambo-java" }
+bambo-plugin-api = { path = "crates/bambo-plugin-api" }
+
+tokio = { version = "1.55", features = ["rt-multi-thread", "net", "io-util", "time", "signal", "sync", "macros"] }
+crossbeam-deque = "0.8"
+crossbeam-channel = "0.5"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "1.2"
+clap = { version = "4.6", features = ["derive", "env"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json", "fmt"] }
+thiserror = "2.0"
+flate2 = "1.2"
+crc32fast = "1.5"
+uuid = { version = "1.30", features = ["v4", "serde"] }
+md-5 = "0.11"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+panic = "unwind"
+strip = "symbols"

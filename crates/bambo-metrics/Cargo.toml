@@ -1,0 +1,14 @@
+[package]
+name = "bambo-metrics"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Lock-free atomic observability metrics and Prometheus/JSON export for Bambo.Far"
+
+[lints]
+workspace = true
+
+[dependencies]
+bambo-core = { workspace = true }
+serde = { workspace = true }

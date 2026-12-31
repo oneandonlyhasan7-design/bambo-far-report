@@ -1,0 +1,14 @@
+[package]
+name = "bambo-plugin-api"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Versioned capability-based native Rust plugin API with panic-isolated host execution"
+
+[lints]
+workspace = true
+
+[dependencies]
+bambo-core = { workspace = true }
+serde = { workspace = true }

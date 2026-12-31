@@ -1,0 +1,62 @@
+{
+    "_comment": "Pterodactyl Egg (PTDL_v2) for Bambo.Far - STATUS: UNVERIFIED on live Pterodactyl panel",
+    "meta": {
+        "version": "PTDL_v2",
+        "update_url": null
+    },
+    "exported_at": "2026-12-30T15:35:00+00:00",
+    "name": "Bambo.Far",
+    "author": "bambo-far@example.invalid",
+    "description": "Rust-first, region-parallel Minecraft server platform (Java Edition 26.4.1 target; see COMPATIBILITY.md for exact support status).",
+    "features": null,
+    "docker_images": {
+        "Bambo.Far (Debian Slim)": "ghcr.io/bambo-far/bambo-far:latest"
+    },
+    "file_denylist": [],
+    "startup": "/usr/local/bin/bambo start --non-interactive --config /home/container/bambo.toml",
+    "config": {
+        "files": "{}",
+        "startup": "{\r\n    \"done\": \"Done! Bambo.Far server is ready.\"\r\n}",
+        "logs": "{}",
+        "stop": "^^C"
+    },
+    "scripts": {
+        "installation": {
+            "script": "#!/bin/bash\nset -euo pipefail\nmkdir -p /mnt/server/data\nif [ ! -f /mnt/server/bambo.toml ]; then\n  cat <<'EOF' > /mnt/server/bambo.toml\n[server]\nbind_addr = \"0.0.0.0\"\nport = 25565\n\n[resources]\nprofile = \"balanced\"\n\n[world]\ndata_dir = \"/home/container/data\"\ndefault_world = \"overworld\"\nEOF\nfi\necho \"Bambo.Far container directory initialized.\"\n",
+            "container": "debian:bookworm-slim",
+            "entrypoint": "bash"
+        }
+    },
+    "variables": [
+        {
+            "name": "Server Port",
+            "description": "Primary TCP port passed via BAMBO_PORT (defaults to panel SERVER_PORT).",
+            "env_variable": "BAMBO_PORT",
+            "default_value": "{{SERVER_PORT}}",
+            "user_viewable": true,
+            "user_editable": false,
+            "rules": "required|integer|between:1,65535",
+            "field_type": "text"
+        },
+        {
+            "name": "Resource Profile",
+            "description": "One of: ultra-low, low, balanced, performance, custom",
+            "env_variable": "BAMBO_PROFILE",
+            "default_value": "balanced",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string|in:ultra-low,low,balanced,performance,custom",
+            "field_type": "text"
+        },
+        {
+            "name": "Worker Threads Override",
+            "description": "Optional explicit worker thread count (leave empty for cgroup-aware auto sizing).",
+            "env_variable": "BAMBO_WORKERS",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|integer|between:1,256",
+            "field_type": "text"
+        }
+    ]
+}

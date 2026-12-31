@@ -1,0 +1,86 @@
+# Pelican Panel Egg (PLCN_v3 YAML) for Bambo.Far
+# STATUS: UNVERIFIED on live Pelican Panel instance.
+meta:
+  version: PLCN_v3
+  update_url: null
+exported_at: "2026-12-30T15:35:00+00:00"
+name: Bambo.Far
+author: bambo-far@example.invalid
+description: >
+  Rust-first, region-parallel Minecraft server platform (Java Edition 26.4.1 target;
+  see COMPATIBILITY.md for exact support status).
+tags:
+  - minecraft
+  - rust
+  - parallel
+features: []
+docker_images:
+  "Bambo.Far (Debian Slim)": ghcr.io/bambo-far/bambo-far:latest
+file_denylist: []
+startup_commands:
+  Default: "/usr/local/bin/bambo start --non-interactive --config /home/container/bambo.toml"
+config:
+  files: "{}"
+  startup: |
+    {
+      "done": "Done! Bambo.Far server is ready."
+    }
+  logs: "{}"
+  stop: "^^C"
+scripts:
+  installation:
+    script: |
+      #!/bin/bash
+      set -euo pipefail
+      mkdir -p /mnt/server/data
+      if [ ! -f /mnt/server/bambo.toml ]; then
+        cat <<'EOF' > /mnt/server/bambo.toml
+      [server]
+      bind_addr = "0.0.0.0"
+      port = 25565
+
+      [resources]
+      profile = "balanced"
+
+      [world]
+      data_dir = "/home/container/data"
+      default_world = "overworld"
+      EOF
+      fi
+      echo "Bambo.Far Pelican container initialized."
+    container: debian:bookworm-slim
+    entrypoint: bash
+variables:
+  - name: Server Port
+    description: Primary TCP port passed via BAMBO_PORT.
+    env_variable: BAMBO_PORT
+    default_value: "{{SERVER_PORT}}"
+    user_viewable: true
+    user_editable: false
+    rules:
+      - required
+      - integer
+      - between:1,65535
+    field_type: text
+  - name: Resource Profile
+    description: One of ultra-low, low, balanced, performance, custom.
+    env_variable: BAMBO_PROFILE
+    default_value: balanced
+    user_viewable: true
+    user_editable: true
+    rules:
+      - required
+      - string
+      - in:ultra-low,low,balanced,performance,custom
+    field_type: text
+  - name: Worker Threads Override
+    description: Optional explicit worker count (leave empty for cgroup-aware auto sizing).
+    env_variable: BAMBO_WORKERS
+    default_value: ""
+    user_viewable: true
+    user_editable: true
+    rules:
+      - nullable
+      - integer
+      - between:1,256
+    field_type: text

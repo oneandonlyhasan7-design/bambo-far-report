@@ -1,0 +1,14 @@
+[package]
+name = "bambo-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Core identifiers, errors, resource profiles, cgroup/memory introspection, and verified version constants for Bambo.Far"
+
+[lints]
+workspace = true
+
+[dependencies]
+serde = { workspace = true }
+thiserror = { workspace = true }

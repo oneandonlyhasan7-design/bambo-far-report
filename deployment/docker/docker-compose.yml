@@ -1,0 +1,18 @@
+services:
+  bambo-far:
+    build:
+      context: ../..
+      dockerfile: deployment/docker/Dockerfile
+    container_name: bambo-far
+    restart: unless-stopped
+    ports:
+      - "25565:25565/tcp"
+    environment:
+      BAMBO_PROFILE: "balanced"
+      BAMBO_DATA_DIR: "/home/container/data"
+    volumes:
+      - bambo-data:/home/container/data
+    stop_grace_period: 30s
+
+volumes:
+  bambo-data:
